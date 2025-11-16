@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang=fr>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/index.css">
+    <link rel="icon" href="assets/pictures/logo.jpeg">
+    <title>SAE 1.04 - Mission n°3</title>
+</head>
+<body>
+<header>
+    <h1>Mission n°3 : Interrogation d'une base de données - SQL</h1>
+</header>
+<aside>
+    <nav>
+        <div class="TitreAside">
+            <img src="assets/pictures/icons/menu.png" alt="icone du menu"> <h3>MENU</h3>
+        </div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission n°1</a></li>
+            <li><a href="mission2.html">Mission n°2</a></li>
+            <li><a href="mission3.html">Mission n°3</a></li>
+
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+    <nav class="responsive">
+        <div class="TitreAside">
+            <img src="assets/pictures/icons/menu.png" alt="icone du menu"> <h3>MENU</h3>
+        </div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission n°1</a></li>
+            <li><a href="mission2.html">Mission n°2</a></li>
+            <li><a href="mission3.html">Mission n°3</a></li>
+
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+    <div class="sommaire">
+        <div class="TitreAside">
+            <img src="assets/pictures/icons/sommaire.png" alt="icone du sommaire"> <h3>SOMMAIRE</h3>
+        </div>
+        <ol>
+            <li><a href="#contexte">Contexte</a></li>
+            <li><a href="#theme1">Thème n°1 : Desserts/Boissons</a></li>
+            <li><a href="#theme2">Thème n°2 : L'offre de KDou</a></li>
+            <li><a href="#theme3">Thème n°3 : Provenance des produits</a></li>
+            <li><a href="#theme4">Thème n°4 : La clientèle</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+        </ol>
+    </div>
+</aside>
+<main>
+    <article id="contexte">
+        <h2>Contexte</h2>
+        <p>Pour cette mission il nous a été demandé d'interroger la base de données avec le langage SQL. Le but était ainsi d’analyser les données de KDou et de principalement vérifier certaines informations précises par le biais de SQL.
+        Nous avons donc divisé cette mission en 4 thèmes, chacun divisés en deux requêtes.</p>
+        <p>Pour chaque thème il y aura donc 1 requête, et pour chaque requête il y a :</p>
+        <ul>
+            <li>Une explication</li>
+            <li>La requête en SQL</li>
+            <li>La table résultat</li>
+        </ul>
+    </article>
+    <article id="theme1">
+        <h2>Thème n°1 : Desserts/Boissons</h2>
+        <p>Nous nous intéressons ici aux desserts et boissons proposés par KDou pour sa refléxion sur la santé.</p>
+        <ol>
+            <li>
+                <h3>Première requête</h3>
+                <p>Analyser l'évolution du CA des catégories "Desserts" et "Boissons" année par année pour identifier les tendances de consommation santé. <br>
+                    Cet indicateur nous permet de suivre l'évolution de la consommation et donc de savoir si elle est en augmentation ou en baisse d’une année à l'autre.
+                </p>
+                <h4><u>Requête SQL</u></h4>
+                <div class="sql">
+                    <p>SELECT Year(C.DateCde) AS Annee, Cat.NomCateg, SUM(DC.Quantité * P.CoutAchat * (1 - DC.[Remise (%)]/100)) AS ChiffreAffaires<BR>
+                        FROM ((Commande AS C INNER JOIN DetailCommande AS DC ON C.[N° commande] = DC.[N° commande]) INNER JOIN Produit AS P ON DC.[Réf produit] = P.RefProd)<BR>
+                        INNER JOIN Categorie AS Cat ON P.CodeCateg = Cat.CodeCateg<BR>
+                        WHERE Cat.NomCateg IN ('Desserts', 'Boissons')<BR>
+                        GROUP BY Year(C.DateCde), Cat.NomCateg<BR>
+                        ORDER BY Year(C.DateCde), Cat.NomCateg;
+
+                    </p>
+                </div>
+                <h4><u>Table résultat</u></h4>
+                <img class="d2" src="assets/pictures/mission3/MISSION3-1.png" alt="Table résultat de la requête 2 du thème 1 sur Access">
+        </ol>
+    </article>
+    <article id="theme2">
+        <h2>Thème n°2 : Provenance des produits.</h2>
+        <p>Nous nous intéressons ici à la provenance des produits de KDou pour d'éventuels ajustements sur la logistique.</p>
+        <ol>
+            <li>
+                <h3>Première requête</h3>
+                <p>La question suivante a été posée : « Quel est le CA des fournisseurs hors UE ? » <br>
+                    Mesurer le CA généré par les fournisseurs hors UE pour évaluer la dépendance aux importations hors-UE. Cet indicateur aide à determiner si on est dependant ou pas aux importations de produits.
+                </p>
+                <h4><u>Requête SQL</u></h4>
+                <div class="sql">
+                    <p>SELECT SUM(DC.Quantité * P.CoutAchat * (1 - DC.[Remise (%)]/100)) AS CAHorsUE<BR>
+                        FROM ((DetailCommande AS DC INNER JOIN Produit AS P ON DC.[Réf produit] = P.RefProd) INNER JOIN Fournisseur AS F ON P.NoFour = F.NoFour)<BR>
+                        INNER JOIN Pays AS Pa ON F.NoPays = Pa.NoPays<BR>
+                        WHERE Pa.UE = "Hors";
+                    </p>
+                </div>
+                <h4><u>Table résultat</u></h4>
+                <img class="d2" src="assets/pictures/mission3/MISSION3-2.png" alt="Table résultat de la requête 2 du thème 1 sur Access">
+            </li>
+
+        </ol>
+    </article>
+    <article id="theme3">
+        <h2>Thème n°3 : L'offre de KDou.</h2>
+        <p>Nous nous intéressons ici à l'offre de KDou pour d'éventuels changements.</p>
+        <ol>
+            <li>
+                <h3>Première requête</h3>
+                <p>La question suivante a été posée : « Combien de produits carnés n’ont jamais été commandés ? » <br>
+                    Identifier le nombre des produits carnés en stock qui n'ont jamais été commandés pour optimiser l'offre KADou. Cet indicateur nous permet de faire le tri dans les produits et de trouver ceux qui ont peu d'intérêt pour les clients.
+                </p>
+                <h4><u>Requête SQL</u></h4>
+                <div class="sql">
+                    <p>
+                        SELECT COUNT(*) AS ProduitsCarnesNonCommandes<BR>
+                        FROM (Produit AS P INNER JOIN Categorie AS C ON P.CodeCateg = C.CodeCateg)<BR>
+                        LEFT JOIN DetailCommande AS D ON P.RefProd = D.[Réf produit]<BR>
+                        WHERE C.NomCateg = 'Viandes'<BR>
+                        AND D.[Réf produit] IS NULL;
+                    </p>
+                </div>
+                <h4><u>Table résultat</u></h4>
+                <img class="d2" src="assets/pictures/mission3/MISSION3-3.png" alt="Table résultat de la requête 2 du thème 1 sur Access">
+            </li>
+
+        </ol>
+    </article>
+    <article id="theme4">
+        <h2>Thème n°4 : Partenariat clients</h2>
+        <p>Nous nous intéressons ici aux clients de KDou et aux remises accordées afin de prévoir d'éventuels changements.</p>
+        <ol>
+            <li>
+                <h3>Première requête</h3>
+                <p>La question suivante a été posée : « Quels sont les clients qui privilégient les fournisseurs étrangers ? Et comment en tirer avantage ? » <br>
+                    Identifier les clients privilégiant les produits de fournisseurs étrangers (≠ de leur pays) pour cibler des partenariats import/export. Cet indicateur nous informe sur la quantité de gens qui privilégie l’importation de produit, au lieu de se fournir chez un fournisseur national.
+                </p>
+                <h4><u>Requête SQL</u></h4>
+                <div class="sql">
+                    <p>SELECT C1.CodeCli, C1.Societe, COUNT(Cmd1.[N° commande]) AS NbCmdPilote<BR>
+                        FROM Clientele AS C1 INNER JOIN Commande AS Cmd1 ON C1.CodeCli = Cmd1.CodeCli<BR>
+                        WHERE C1.CodeCliPart IS NOT NULL<BR>
+                        GROUP BY C1.CodeCli, C1.Societe, C1.CodeCliPart<BR>
+                        HAVING COUNT(Cmd1.[N° commande]) >=
+                        (
+                        SELECT COUNT(Cmd2.[N° commande])
+                        FROM Clientele AS C2
+                        INNER JOIN Commande AS Cmd2 ON C2.CodeCli = Cmd2.CodeCli
+                        WHERE C2.CodeCli = C1.CodeCliPart
+                        );
+                    </p>
+                </div>
+                <h4><u>Table résultat</u></h4>
+                <img class="d2" src="assets/pictures/mission3/MISSION3-4.png" alt="Table résultat de la requête 2 du thème 1 sur Access">
+            </li>
+        </ol>
+    </article>
+    <article id="conclusion">
+        <h2>Conclusion</h2>
+        <p>Pour conclure sur cette mission, nous avons interrogé la base de données par des requêtes SQL afin d'avoir des indicateurs plus intéressants pour aider KDou à viser ses objectifs plus responsables.</p>
+    </article>
+</main>
+<footer>
+    <h3>A propos</h3>
+    <a href="index.html">Le projet</a> <br>
+    <a href="assets/CompteRenduBD.zip">Télécharger les comptes-rendus détaillés</a>
+    <p>Rayan HABLA - Rida BATTACHI - Denys PYDDUBNYI - Thomas DUBOST © 2025</p>
+</footer>
+</body>
+</html>

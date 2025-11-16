@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang=fr>
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link href="assets/index.css" rel="stylesheet">
+    <link rel="icon" href="assets/pictures/logo.jpeg">
+    <title>SAE 1.04 - Mission n°1</title>
+</head>
+<body>
+<header>
+    <h1>Mission n°1 : Interrogation d'une base de données - Excel</h1>
+</header>
+<aside>
+    <nav>
+        <div class="TitreAside">
+            <img src="assets/pictures/icons/menu.png" alt="icone du menu"> <h3>MENU</h3>
+        </div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission n°1</a></li>
+            <li><a href="mission2.html">Mission n°2</a></li>
+            <li><a href="mission3.html">Mission n°3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+    <nav class="responsive">
+        <div class="TitreAside">
+            <img src="assets/pictures/icons/menu.png" alt="icone du menu"> <h3>MENU</h3>
+        </div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission n°1</a></li>
+            <li><a href="mission2.html">Mission n°2</a></li>
+            <li><a href="mission3.html">Mission n°3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+    <div class="sommaire">
+        <div class="TitreAside">
+            <img src="assets/pictures/icons/sommaire.png" alt="icone du sommaire"> <h3>SOMMAIRE</h3>
+        </div>
+        <ol>
+            <li><a href="#contexte">Contexte</a></li>
+            <li><a href="#analyse">Analyse globale de la base de données</a></li>
+            <li>
+                <a href="#exemples">Explications et exemples</a>
+                <ol>
+                    <li><a href="#requete1">Première requête</a></li>
+                    <li><a href="#requete2">Deuxième requête</a></li>
+                    <li><a href="#requete3">Troisième requête</a></li>
+                </ol>
+            </li>
+            <li><a href="#conclusion">Conclusion</a></li>
+        </ol>
+    </div>
+</aside>
+<main>
+    <article id="contexte">
+        <h2>Contexte</h2>
+        <p>L’entreprise KDOU est une entreprise dans la vente de produit alimentaire provenant de fournisseur du monde entier, cette entreprise souhaite améliorer sa rentabilité et renforcer son image éco responsable. Nous avions à analyser et comprendre la base de données KDOU, avec l’objectif d’identifier la structure et les relations entre les différentes tables, interroger et explorer la base de données pour extraire des informations importantes ou pour repérer des incohérences et proposer des pistes d’améliorations pour optimiser la base de données et sa fiabilité.</p>
+        <h2>Contexte Mission 1</h2>
+        <p>La première mission nous a permis de prendre en main une base de données Excel fournie par KDou, pour analyser les données qu’il contient. Nous avions à comprendre la structure, identifier les informations et repérer les défauts ou incohérences (doublons, erreurs de saisie, données manquantes). Cette étape nous permet de comprendre l’état actuel des données avant toute exploitation ou amélioration.</p>
+    </article>
+    <article id="analyse">
+        <h2>Analyse globale de la base de données</h2>
+        <p>Nous avons d'abord identifié les clés primaires et étrangères :</p>
+        <ol>
+            <li>Clés primaires/candidates :
+            <ol class="ListesClés">
+                <li>Table Fournisseur : l’attribut « N° fournisseur »</li>
+                <li>Table Produit : l’attribut « Réf produit »</li>
+                <li>Table Catégorie : l’attribut « Code catégorie »</li>
+                <li>Table Clientele : l’attribut « Code client »</li>
+                <li>Table Commande : l’attribut « N° commande »</li>
+                <li>Table DetailCommande : la clé primaire par attributs d’ensemble ici est composée de
+                    l’attribut « Réf
+                    produit » et de l’attribut « N° commande ». Ces deux attributs permettent d’avoir une
+                    unicité.
+                </li>
+            </ol>
+            </li>
+            <li>Clés étrangères
+            <ol class="ListesClés">
+                <li>Table Fournisseur : Aucun attribut</li>
+                <li>Table Produit : les attributs « N° fournisseur » et « Code catégorie »</li>
+                <li>Table Categorie : Aucun attribut</li>
+                <li>Table Clientele : Aucun attribut</li>
+                <li>Table Commande : l’attribut « Code client »</li>
+                <li>Table DetailCommande : les attributs « Réf produit » et « N° commande »</li>
+            </ol>
+            </li>
+        </ol>
+        <h4><u>On a donc le schéma de la BDR suivant :</u></h4>
+        <div class="SchémaBDR">
+            <p><strong>FOURNISSEUR</strong> (<strong><u>N° fournisseur</u></strong>, Société, Contact, Fonction,
+                Adresse, Ville, Région, Code postal, Pays, Téléphone)<br>
+                <strong>PRODUIT</strong> (<strong><u>Réf produit</u></strong>, <em>N° fournisseur</em>, <em>Code
+                    catégorie</em>, Nom du produit, Quantité par unité, Prix unitaire, Unités en stock)<br>
+                <strong>CATEGORIES</strong> (<strong><u>Code catégorie</u></strong>, Nom de catégorie,
+                Description)<br>
+                <strong>CLIENTELE</strong> (<strong><u>Code client</u></strong>, Société, Contact, Adresse,
+                Ville, Code postal, Pays, Téléphone, MailCli)<br>
+                <strong>COMMANDE</strong> (<strong><u>N° commande</u></strong>, <em>Code client</em>, Date
+                commande, A livrer avant, Date envoi, Port)<br>
+                <strong>DETAILCOMMANDE</strong> (<strong><em><u>Réf produit</u></em></strong>, <strong><em>
+                    <u>N° commande</u>
+                </em></strong>, Prix unitaire, Quantité, Remise (%))
+            </p>
+        </div>
+    </article>
+    <article id="exemples">
+        <h2>Explications et exemples</h2>
+        <p>Voici quelques exemples et explications afin de comprendre au mieux le schéma ci-dessus, nous allons
+            chercher plusieurs informations dans la base de données excel à travers des questions.</p>
+        <ol>
+            <li>
+                <h3 id="requete1">Combien y a-t-il de clients parisiens ?</h3>
+                <p>Pour trouver cette information, nous allons donc aller dans la table CLIENTELE et appliquer un
+                    filtre avec "*Paris*". On remarque ainsi qu'il y a seulement 5 clients Parisiens :</p>
+                <table>
+                    <caption>Tableau des 5 clients parisiens</caption>
+                    <tr>
+                        <th scope="col">Code client</th>
+                        <th scope="col">Société</th>
+                        <th scope="col">Contact</th>
+                        <th scope="col">Adresse</th>
+                        <th scope="col">Ville</th>
+                        <th scope="col">Code postal</th>
+                        <th scope="col">Pays</th>
+                        <th scope="col">Téléphone</th>
+                        <th scope="col">MailCli</th>
+                    </tr>
+                    <tr>
+                        <td>ALYAD</td>
+                        <td>Chez Bouxou</td>
+                        <td>Alyssa Duranta</td>
+                        <td>25, rue Mongolfier</td>
+                        <td>Paris</td>
+                        <td>75013</td>
+                        <td>France</td>
+                        <td>06.78.34.11.65</td>
+                        <td>chezbouxou@gmail.com</td>
+                    </tr>
+                    <tr>
+                        <td>FAMIA</td>
+                        <td>ChefFamilla</td>
+                        <td>Aria Cruz</td>
+                        <td>265, boulevard charonne</td>
+                        <td>Paris</td>
+                        <td>75012</td>
+                        <td>France</td>
+                        <td>06.42.34.22.66</td>
+                        <td>cheffamill@gmail.com</td>
+                    </tr>
+                    <tr>
+                        <td>FISSA</td>
+                        <td>Une petite faim</td>
+                        <td>Diego Roel</td>
+                        <td>25, rue Lauriston</td>
+                        <td>paris</td>
+                        <td>75016</td>
+                        <td>France</td>
+                        <td>06.47.55.60.10</td>
+                        <td>unepetitef@orange.fr</td>
+                    </tr>
+                    <tr>
+                        <td>GOUMA</td>
+                        <td>Le Gourmet</td>
+                        <td>Marc Randon</td>
+                        <td>12, rue de la Liberté</td>
+                        <td>Paris</td>
+                        <td>76001</td>
+                        <td>France</td>
+                        <td>01.42.34.56.78</td>
+                        <td>contact@parisienne.fr</td>
+                    </tr>
+                    <tr>
+                        <td>MALEF</td>
+                        <td>La Parisienne</td>
+                        <td>Marie Lefevre</td>
+                        <td>25 boulevard Saint-Michel</td>
+                        <td>Paris</td>
+                        <td>75005</td>
+                        <td>France</td>
+                        <td>01.43.76.89.12</td>
+                        <td>contact@parisienne.fr</td>
+                    </tr>
+                </table>
+                <p>On voit donc ici que la table CLIENTELE est organisée de la manière suivante :<br>
+                    <strong>CLIENTELE</strong> (<strong><u>Code client</u></strong>, Société, Contact, Adresse,
+                    Ville, Code postal, Pays, Téléphone, MailCli)
+                </p>
+            </li>
+            <li>
+                <h3 id="requete2">Combien y a-t-il de clients en Île-de-France ?</h3>
+                <p>Pour trouver cette information, nous allons directement faire une recherche élargie de tous les clients présents entre Paris et Versailles. On a donc 7 clients répartis</p>
+                <img alt="Table FOURNISSEUR avec la recherche active sur Excel" src="assets/pictures/mission1/Q3-MISSION1.png">
+
+            </li>
+            <li>
+                <h3 id="requete3">Combien y a-t-il de fournisseurs en Europe ? </h3>
+                <p>Cette recherche nous a permis d'explorer la base de données et de repérer les anomalies:</p>
+                <img alt="Table FOURNISSEUR avec le filtre appliqué sur Excel" src="assets/pictures/mission1/Q5-MISSION1.png">
+
+
+            </li>
+        </ol>
+    </article>
+    <article id="conclusion">
+        <h2>Conclusion</h2>
+        <p>Pour conclure sur cette première approche de la base de données de KDou, nous pouvons affirmer que les données ne sont pas de bonne qualité.
+            En effet, pendant notre étude, nous avons relevé une multitude d'erreurs et d'incohérences. Aussi, il était très compliqué de faire des recherches plus avancées sur la base de données étant donné que nous étions sur Excel
+            et qu'il n'y a pas de contraintes d'intégrités.
+        </p>
+        <p>Pour améliorer les données, on peut mettre en place plusieurs petites choses concernant la structure même de la base de données, en voici quelques exemples :</p>
+        <ul>
+            <li>Arrondir les remises pour que la donnée soit plus lisible.</li>
+            <li>Écrire toutes les dates sous la forme jj/mm/aaaa pour faciliter les recherches dans la table.</li>
+            <li>Représenter chaque pays des clients et fournisseurs par une valeur pour faciliter les recherches dans les tables.</li>
+            <li>Remplir entièrement l'attribut "Région" dans la table FOURNISSEUR qui est très peu utilisé et pourrait servir pour des recherches plus précises et poussées.</li>
+        </ul>
+        <p>Mais, il faudra surtout changer d'outils pour parcourir cette base de données en utilisant par exemple Microsoft Access, ce qui nous permettrait d'appliquer des contraintes d'intégrité et ainsi "lier" les tables entre elles et avoir un ensemble de données beaucoup plus cohérent. On pourrait appliquer les contraintes d'intégrités suivantes :</p>
+        <div>
+            <ul>
+                <li>
+                    Contraintes d'intégrités (CI) de domaine :
+                    <ul>
+                        <li>« Prix unitaire » est un monétaire</li>
+                        <li>« Date commande » et « A livrer avant » et « Date envoi » sont des dates(jj/mm/aaaa), « Port » est un monétaire</li>
+                        <li>« Remise (%) » est un pourcentage</li>
+                    </ul>
+                </li>
+                <li>
+                    Contraintes d'intégrités (CI) déclarative :
+                    <ul>
+                        <li>« N° fournisseur » est une clé primaire et ne doit pas être NULL, « Société », « Contact », « Adresse », « Ville », « Code postal », « Pays » et « Téléphone » ne doivent pas être NULL</li>
+                        <li>« Réf produit » est une clé primaire et ne doit pas être NULL, « Code catégorie », « Nom du produit », « Prix unitaire » et « Unité en stock » ne doivent pas être NULL</li>
+                        <li>« Code catégorie » est une clé primaire et ne doit pas être NULL, « Nom de catégorie » et « Description » ne doivent pas être NULL</li>
+                        <li>« Code client » est une clé primaire et ne doit pas être NULL, « Contact », « Adresse », « Ville », « Code postal », « Pays » et « Téléphone » ne doivent pas être NULL</li>
+                        <li>« N° commande » est une clé primaire et ne doit pas être NULL, « Date commande », « A livrer avant », « Date envoi » et « Port » ne doivent pas être NULL</li>
+                        <li>« Quantité » et « Remise (%) » ne doivent pas être NULL</li>
+                    </ul>
+                </li>
+                <li>
+                    Contraintes d'intégrités (CI) référentielle :
+                    <ul>
+                        <li>Les attributs « N° fournisseur » et « Code catégorie » dans la table PRODUIT doivent exister comme valeur de clé primaire « N° fournisseur » dans la table FOURNISSEUR et « Code catégorie » dans la table CATEGORIE</li>
+                        <li>L’attribut « Code client » dans la table COMMANDE doit exister comme valeur de clé primaire « Code client » dans la table CLIENTELE</li>
+                        <li>Les attributs « Réf produit » et « N° commande » dans la table DETAILCOMMANDE doivent exister comme valeur de clé primaire « N° commande » dans la table COMMANE et « Réf produit » dans la table PRODUIT</li>
+                    </ul>
+                </li>
+                <li>
+                    Contraintes d'intégrités (CI) d'entité :
+                    <ul>
+                        <li>Un FOURNISSEUR est identifié de manière unique par la valeur de « N° fournisseur », sa clé primaire</li>
+                        <li>Un PRODUIT est identifié de manière unique par la valeur de « Réf produit », sa clé primaire</li>
+                        <li>Une CATEGORIE est identifiée de manière unique par la valeur de « Code catégorie », sa clé primaire</li>
+                        <li>Une CLIENTELE est identifiée de manière unique par la valeur de « Code client », sa clé primaire</li>
+                        <li>Une COMMANDE est identifiée de manière unique par la valeur de « N° commande », sa clé primaire</li>
+                        <li>Un DETAILCOMMANDE est identifié de manière unique par un couple composé de la « Réf produit » et de « N° commande » qui identifie la commande</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </article>
+</main>
+
+
+<footer>
+    <h3>A propos</h3>
+    <a href="index.html">Le projet</a> <br>
+    <a href="assets/CompteRenduBD.zip">Télécharger les comptes-rendus détaillés</a>
+    <p> Rayan HABLA - Rida BATTACHI - Denys PYDDUBNYI - Thomas DUBOST © 2025</p>
+</footer>
+
+
+</body>
+</html>

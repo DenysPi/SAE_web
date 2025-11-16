@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang=fr>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/index.css">
+    <link rel="icon" href="assets/pictures/logo.jpeg">
+    <title>SAE 1.04 - Mission n°2</title>
+</head>
+<body>
+<header>
+    <h1>Mission n°2 : Interrogation d'une base de données - QBE</h1>
+</header>
+<aside>
+    <nav>
+        <div class="TitreAside">
+            <img src="assets/pictures/icons/menu.png" alt="icone du menu"> <h3>MENU</h3>
+        </div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission n°1</a></li>
+            <li><a href="mission2.html">Mission n°2</a></li>
+            <li><a href="mission3.html">Mission n°3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+    <nav class="responsive">
+        <div class="TitreAside">
+            <img src="assets/pictures/icons/menu.png" alt="icone du menu"> <h3>MENU</h3>
+        </div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission n°1</a></li>
+            <li><a href="mission2.html">Mission n°2</a></li>
+            <li><a href="mission3.html">Mission n°3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+    <div class="sommaire">
+        <div class="TitreAside">
+            <img src="assets/pictures/icons/sommaire.png" alt="icone du sommaire"> <h3>SOMMAIRE</h3>
+        </div>
+        <ol>
+            <li><a href="#contexte">Contexte</a></li>
+            <li><a href="#requetes">Quatre requêtes intéressantes</a>
+                <ol>
+                    <li><a href="#requete1">Première requête</a></li>
+                    <li><a href="#requete2">Deuxième requête</a></li>
+                    <li><a href="#requete3">Troisième requête</a></li>
+                    <li><a href="#requete4">Quatrième requête</a></li>
+                </ol>
+            </li>
+            <li><a href="#conclusion">Conclusion</a></li>
+        </ol>
+    </div>
+</aside>
+<main>
+    <article id="contexte">
+        <h2>Contexte</h2>
+        <p>
+            La mission 2 consiste à exploiter la base de données, qui contient les informations clés de l’entreprise KDou. Pour cette mission, nous utilisons Access, cette fois avec SQL pour créer des indicateurs pertinents et plus complexes, tels que :
+            <p>L’identification de produits spécifiques (ex. produits ecologiques, produit haute gamme),
+        L’analyse du comportement des clients (ex. géolocalisation pour la logistique),
+        Le suivi des produits des fournisseurs (ex. fournisseurs sans produits, spécialisation par catégorie).<p/>
+    </p>
+    </article>
+    <article id="requetes">
+        <h2>Quatre indicateurs intéressants</h2>
+        <ol>
+            <li>
+                <h3 id="requete1">Premier indicateur : Quels sont les produits conditionnés dans du carton ou dans du verre ?</h3>
+                <p>L'indicateur mesure la part de produits écoresponsables dans le catalogue. Cela peut être utile pour la stratégie marketing et la politique RSE</p>
+                <div class="requetes">
+                    <div class="requetesTitres">
+                        SELECT *<BR>
+                        FROM Produit<BR>
+                        WHERE QteParUnite LIKE '*cartons*' OR QteParUnite LIKE '*verre*';<BR>
+
+
+                    </div>
+                    <div class="requetesScreens">
+                        <img class="sql" src="assets/pictures/mission2/Mission2-1.png" alt="Illustration de la requête en SQL via la génération d'Access">
+                    </div>
+                </div>
+
+            </li>
+            <li>
+                <h3 id="requete2">Deuxième indicateur : Il permet d'identifier les clients géographiquement proches pour réduire les coûts de livraison.</h3>
+                <p>On veut vérifier les coordonnées des clients parisiens : en donner une liste triée par société. </p>
+                <div class="requetes">
+                    <div class="requetesTitres">
+
+                        SELECT* <BR>
+                        FROM Clientele C <BR>
+                        WHERE C.Ville Like "Paris" <BR>
+                        ORDER BY C.Societe ;
+
+                    </div>
+                    <div class="requetesScreens">
+
+                        <img class="sql" src="assets/pictures/mission2/MISSION2-2.png" alt="Illustration de la requête en SQL via la génération d'Access">
+                    </div>
+                </div>
+
+            </li>
+            <li>
+                <h3 id="requete3">Troisième indicateur : Cet indicateur permet d’optimiser les tournées de livraison et d’améliorer l’efficacité logistique </h3>
+                <p>Lister les couples de clients situés à Paris.</p>
+                <div class="requetes">
+                    <div class="requetesTitres">
+                        SELECT C1.CodeCli AS Code1, C1.Societe AS Societe1, C1.MailCli AS Mail1, C2.CodeCli AS Code2, C2.Societe AS Societe2, C2.MailCli AS Mail2<BR>
+                        FROM Clientele AS C1
+                        INNER JOIN Clientele AS C2 ON C1.CodeCli < C2.CodeCli<BR>
+                        WHERE C1.Ville = "Paris" AND C2.Ville = "Paris";<BR>
+
+                    </div>
+                    <div class="requetesScreens">
+                        <img src="assets/pictures/mission2/MISSION2-3.png" alt="Illustration de la requête via SQL">
+
+                    </div>
+                </div>
+            </li>
+
+        </ol>
+    </article>
+    <article id="conclusion">
+        <h2>Conclusion</h2>
+        <p>Pour conclure, nous avons trouvé l'utilisation du QBE beaucoup plus facile et intéressant pour interroger la base de données de manière plus complexe et complète. Cela a permis de faciliter et d’accélérer nos requêtes à effectuer sur la base de données pour répondre à notre besoin.</p>
+    </article>
+</main>
+
+
+<footer>
+    <h3>A propos</h3>
+    <a href="index.html">Le projet</a> <br>
+    <a href="assets/CompteRenduBD.zip">Télécharger les comptes-rendus détaillés</a>
+    <p>Rayan HABLA - Rida BATTACHI - Denys PYDDUBNYI - Thomas DUBOST © 2025 </p>
+</footer>
+
+
+</body>
+</html>
